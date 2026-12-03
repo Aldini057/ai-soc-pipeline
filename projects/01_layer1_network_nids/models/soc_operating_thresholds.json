@@ -1,0 +1,153 @@
+{
+  "calibrated_on": "val.parquet (26,303 flows)",
+  "evaluated_blind_on": "test.parquet (82,332 flows)",
+  "thresholds": {
+    "prob_suspicious": 0.760218,
+    "prob_alert": 0.901078,
+    "prob_critical": 0.968377,
+    "anomaly_rescue_threshold": 0.772154
+  },
+  "escalation_services_for_layer2": [
+    "http",
+    "ftp",
+    "ftp-data",
+    "smtp",
+    "irc",
+    "pop3",
+    "unknown"
+  ],
+  "latency_benchmark_i7_1255U": {
+    "batch_82k_total_seconds": 3.544,
+    "microseconds_per_flow_batch": 43.05,
+    "throughput_flows_per_second": 23230.0,
+    "single_flow_median_ms": 40.287,
+    "single_flow_p95_ms": 43.053
+  },
+  "test_global_metrics": {
+    "lgbm_binary_roc_auc": 0.984,
+    "lgbm_binary_pr_auc": 0.9883,
+    "isolation_forest_zero_shot_roc_auc": 0.8404,
+    "rescued_attacks_vs_alert": 33,
+    "rescued_attacks_vs_suspicious": 20
+  },
+  "operating_modes_test": {
+    "1_Ingenuo_0.50": {
+      "tp": 44612,
+      "fp": 9862,
+      "tn": 27138,
+      "fn": 720,
+      "recall_pct": 98.41,
+      "fpr_pct": 26.65,
+      "precision_pct": 81.9,
+      "f1_pct": 89.4,
+      "false_alarms_per_10k_normal": 2665.4
+    },
+    "2_Dual_Triaje_SUSPICIOUS": {
+      "tp": 43465,
+      "fp": 5710,
+      "tn": 31290,
+      "fn": 1867,
+      "recall_pct": 95.88,
+      "fpr_pct": 15.43,
+      "precision_pct": 88.39,
+      "f1_pct": 91.98,
+      "false_alarms_per_10k_normal": 1543.2
+    },
+    "3_Estricto_ALERT_SOC": {
+      "tp": 42059,
+      "fp": 2501,
+      "tn": 34499,
+      "fn": 3273,
+      "recall_pct": 92.78,
+      "fpr_pct": 6.76,
+      "precision_pct": 94.39,
+      "f1_pct": 93.58,
+      "false_alarms_per_10k_normal": 675.9
+    },
+    "4_Bloqueo_CRITICAL": {
+      "tp": 40159,
+      "fp": 787,
+      "tn": 36213,
+      "fn": 5173,
+      "recall_pct": 88.59,
+      "fpr_pct": 2.13,
+      "precision_pct": 98.08,
+      "f1_pct": 93.09,
+      "false_alarms_per_10k_normal": 212.7
+    }
+  },
+  "per_family_test_coverage": [
+    {
+      "family": "Analysis",
+      "test_flows": 677,
+      "caught_in_triage_pct": 95.57,
+      "caught_in_strict_alert_pct": 92.76,
+      "exact_family_match_pct": 14.03,
+      "most_frequent_predicted_label": "DoS"
+    },
+    {
+      "family": "Backdoor",
+      "test_flows": 583,
+      "caught_in_triage_pct": 99.83,
+      "caught_in_strict_alert_pct": 99.49,
+      "exact_family_match_pct": 23.67,
+      "most_frequent_predicted_label": "DoS"
+    },
+    {
+      "family": "DoS",
+      "test_flows": 4089,
+      "caught_in_triage_pct": 99.56,
+      "caught_in_strict_alert_pct": 98.48,
+      "exact_family_match_pct": 20.3,
+      "most_frequent_predicted_label": "Exploits"
+    },
+    {
+      "family": "Exploits",
+      "test_flows": 11132,
+      "caught_in_triage_pct": 98.8,
+      "caught_in_strict_alert_pct": 97.36,
+      "exact_family_match_pct": 72.36,
+      "most_frequent_predicted_label": "Exploits"
+    },
+    {
+      "family": "Fuzzers",
+      "test_flows": 6062,
+      "caught_in_triage_pct": 72.67,
+      "caught_in_strict_alert_pct": 54.24,
+      "exact_family_match_pct": 43.29,
+      "most_frequent_predicted_label": "Fuzzers"
+    },
+    {
+      "family": "Generic",
+      "test_flows": 18871,
+      "caught_in_triage_pct": 99.97,
+      "caught_in_strict_alert_pct": 99.87,
+      "exact_family_match_pct": 97.22,
+      "most_frequent_predicted_label": "Generic"
+    },
+    {
+      "family": "Reconnaissance",
+      "test_flows": 3496,
+      "caught_in_triage_pct": 99.66,
+      "caught_in_strict_alert_pct": 99.08,
+      "exact_family_match_pct": 81.78,
+      "most_frequent_predicted_label": "Reconnaissance"
+    },
+    {
+      "family": "Shellcode",
+      "test_flows": 378,
+      "caught_in_triage_pct": 97.35,
+      "caught_in_strict_alert_pct": 91.27,
+      "exact_family_match_pct": 88.89,
+      "most_frequent_predicted_label": "Shellcode"
+    },
+    {
+      "family": "Worms",
+      "test_flows": 44,
+      "caught_in_triage_pct": 100.0,
+      "caught_in_strict_alert_pct": 97.73,
+      "exact_family_match_pct": 65.91,
+      "most_frequent_predicted_label": "Worms"
+    }
+  ]
+}

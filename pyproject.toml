@@ -1,0 +1,28 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ai-soc-pipeline"
+version = "0.1.0"
+description = "Arquitectura modular en cascada de IA aplicada a Ciberseguridad (NIDS + Inspector de Payloads + Analista SOC LLM)"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+
+# Dependencias instaladas de forma incremental según la fase actual:
+# - Paso 1 (Cimientos): pydantic
+# - Paso 2 (Descarga e inspección de UNSW-NB15): pandas + truststore
+# - Paso 3 (Almacenamiento columnar comprimido): pyarrow
+# - Paso 4 (Entrenamiento del Motor Dual): scikit-learn + lightgbm + joblib
+dependencies = [
+    "pydantic>=2.10.0",
+    "pandas>=2.2.0",
+    "truststore>=0.10.0",
+    "pyarrow>=17.0.0",
+    "scikit-learn>=1.5.0",
+    "lightgbm>=4.5.0",
+    "joblib>=1.4.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["shared"]

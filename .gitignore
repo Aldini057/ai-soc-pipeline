@@ -1,0 +1,22 @@
+# Entornos virtuales y caché de Python
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Datasets crudos y procesados (NUNCA se suben a GitHub ni se dejan en el equipo)
+projects/*/data/raw/*
+!projects/*/data/raw/.gitkeep
+projects/*/data/processed/*.parquet
+projects/*/data/processed/*.csv
+
+# Nota: Sí se versionan `models/` (12.6 MB), `feature_metadata.json` y `sample_alerts_for_layer2.json`
+# para poder desplegar directamente en Docker / GCP sin necesidad de re-entrenar ni bajar datasets.
+
+# Variables de entorno y credenciales locales
+.env
+.DS_Store
+Thumbs.db

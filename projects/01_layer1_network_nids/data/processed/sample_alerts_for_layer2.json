@@ -1,0 +1,212 @@
+[
+  {
+    "layer1": {
+      "flow_id": "flw_test_00001",
+      "timestamp": "2026-12-03T16:19:24.059831Z",
+      "protocol": "ospf",
+      "service": "unknown",
+      "verdict": "CRITICAL",
+      "predicted_attack": "Exploits",
+      "attack_probability": 0.9998,
+      "anomaly_score": 0.696,
+      "top_indicators": [
+        {
+          "feature": "proto",
+          "value": "ospf",
+          "shap_impact": 2.6343,
+          "description": "Protocolo de transporte o red utilizado"
+        },
+        {
+          "feature": "sttl",
+          "value": 254,
+          "shap_impact": 2.3738,
+          "description": "TTL de paquetes origen (valores altos como 254 suelen delatar herramientas de ataque/inyección)"
+        },
+        {
+          "feature": "ct_state_ttl",
+          "value": 2,
+          "shap_impact": 0.7179,
+          "description": "Combinación repetitiva de estado de conexión y rango de TTL en ventana reciente"
+        },
+        {
+          "feature": "sbytes",
+          "value": 1280,
+          "shap_impact": 0.502,
+          "description": "Volumen total de bytes enviados desde el origen"
+        }
+      ],
+      "escalate_to_layer2": true,
+      "raw_payload_sample": null
+    },
+    "layer2": null,
+    "layer3": null
+  },
+  {
+    "layer1": {
+      "flow_id": "flw_test_00002",
+      "timestamp": "2026-12-03T16:19:24.059831Z",
+      "protocol": "sctp",
+      "service": "unknown",
+      "verdict": "CRITICAL",
+      "predicted_attack": "Exploits",
+      "attack_probability": 0.998,
+      "anomaly_score": 0.3522,
+      "top_indicators": [
+        {
+          "feature": "proto",
+          "value": "sctp",
+          "shap_impact": 2.5827,
+          "description": "Protocolo de transporte o red utilizado"
+        },
+        {
+          "feature": "sttl",
+          "value": 254,
+          "shap_impact": 2.3597,
+          "description": "TTL de paquetes origen (valores altos como 254 suelen delatar herramientas de ataque/inyección)"
+        },
+        {
+          "feature": "ct_state_ttl",
+          "value": 2,
+          "shap_impact": 0.8156,
+          "description": "Combinación repetitiva de estado de conexión y rango de TTL en ventana reciente"
+        },
+        {
+          "feature": "ct_srv_dst",
+          "value": 1,
+          "shap_impact": 0.5133,
+          "description": "Conexiones recientes hacia el mismo servicio y destino (posible saturación focalizada)"
+        }
+      ],
+      "escalate_to_layer2": true,
+      "raw_payload_sample": "POST /cgi-bin/user.sh HTTP/1.1 | User-Agent: () { :;}; /bin/bash -c 'cat /etc/passwd'"
+    },
+    "layer2": null,
+    "layer3": null
+  },
+  {
+    "layer1": {
+      "flow_id": "flw_test_00003",
+      "timestamp": "2026-12-03T16:19:24.059831Z",
+      "protocol": "tcp",
+      "service": "http",
+      "verdict": "CRITICAL",
+      "predicted_attack": "Worms",
+      "attack_probability": 0.997,
+      "anomaly_score": 0.2859,
+      "top_indicators": [
+        {
+          "feature": "sttl",
+          "value": 254,
+          "shap_impact": 2.6888,
+          "description": "TTL de paquetes origen (valores altos como 254 suelen delatar herramientas de ataque/inyección)"
+        },
+        {
+          "feature": "ct_srv_src",
+          "value": 1,
+          "shap_impact": 0.6407,
+          "description": "Conexiones recientes del mismo origen al mismo servicio"
+        },
+        {
+          "feature": "ct_state_ttl",
+          "value": 1,
+          "shap_impact": 0.4947,
+          "description": "Combinación repetitiva de estado de conexión y rango de TTL en ventana reciente"
+        },
+        {
+          "feature": "ct_dst_src_ltm",
+          "value": 1,
+          "shap_impact": 0.3433,
+          "description": "Insistencia repetitiva entre el mismo par IP origen e IP destino"
+        }
+      ],
+      "escalate_to_layer2": true,
+      "raw_payload_sample": null
+    },
+    "layer2": null,
+    "layer3": null
+  },
+  {
+    "layer1": {
+      "flow_id": "flw_test_00004",
+      "timestamp": "2026-12-03T16:19:24.060949Z",
+      "protocol": "ospf",
+      "service": "unknown",
+      "verdict": "CRITICAL",
+      "predicted_attack": "Exploits",
+      "attack_probability": 1.0,
+      "anomaly_score": 0.7908,
+      "top_indicators": [
+        {
+          "feature": "sttl",
+          "value": 254,
+          "shap_impact": 2.407,
+          "description": "TTL de paquetes origen (valores altos como 254 suelen delatar herramientas de ataque/inyección)"
+        },
+        {
+          "feature": "proto",
+          "value": "ospf",
+          "shap_impact": 2.2805,
+          "description": "Protocolo de transporte o red utilizado"
+        },
+        {
+          "feature": "bytes_asymmetry_ratio",
+          "value": 3024.0,
+          "shap_impact": 1.43,
+          "description": "Desbalance subida/bajada de bytes (exfiltración, flood o payload unidireccional)"
+        },
+        {
+          "feature": "ct_state_ttl",
+          "value": 2,
+          "shap_impact": 0.7492,
+          "description": "Combinación repetitiva de estado de conexión y rango de TTL en ventana reciente"
+        }
+      ],
+      "escalate_to_layer2": true,
+      "raw_payload_sample": "GET /search.php?q=AAAA%00%ff%fe' OR 1=1-- HTTP/1.1"
+    },
+    "layer2": null,
+    "layer3": null
+  },
+  {
+    "layer1": {
+      "flow_id": "flw_test_00005",
+      "timestamp": "2026-12-03T16:19:24.060949Z",
+      "protocol": "tcp",
+      "service": "unknown",
+      "verdict": "CRITICAL",
+      "predicted_attack": "Shellcode",
+      "attack_probability": 0.973,
+      "anomaly_score": 0.1476,
+      "top_indicators": [
+        {
+          "feature": "sttl",
+          "value": 254,
+          "shap_impact": 2.6543,
+          "description": "TTL de paquetes origen (valores altos como 254 suelen delatar herramientas de ataque/inyección)"
+        },
+        {
+          "feature": "ct_srv_src",
+          "value": 1,
+          "shap_impact": 0.4256,
+          "description": "Conexiones recientes del mismo origen al mismo servicio"
+        },
+        {
+          "feature": "ct_srv_dst",
+          "value": 1,
+          "shap_impact": 0.4203,
+          "description": "Conexiones recientes hacia el mismo servicio y destino (posible saturación focalizada)"
+        },
+        {
+          "feature": "dload",
+          "value": 5589.9731,
+          "shap_impact": 0.4159,
+          "description": "Carga de ancho de banda generada por el destino (bits/s)"
+        }
+      ],
+      "escalate_to_layer2": true,
+      "raw_payload_sample": null
+    },
+    "layer2": null,
+    "layer3": null
+  }
+]

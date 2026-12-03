@@ -1,0 +1,8 @@
+# Usa el almacén de certificados nativo de Windows (compatible con redes corporativas / firewalls empresariales)
+system-certs = true
+
+# Usa exclusivamente el binario oficial firmado de Python instalado en Windows
+python-preference = "only-system"
+
+# Evita versiones recién publicadas sin reputación acumulada en Microsoft Smart App Control (ISG)
+exclude-newer = "2026-06-01T00:00:00Z"
